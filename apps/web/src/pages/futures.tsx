@@ -136,6 +136,13 @@ export function FuturesPage() {
   const positions = futures.data?.positions ?? [];
   const closed = closedNewestFirst(positions);
   const nothingAnywhere = nothingToShow(futures.data, live.data);
+  // Every row the Open tab lists: what the venues state plus what only the
+  // ledger still holds open. Unknown until the venues answered or failed.
+  const openCount =
+    live.data !== undefined || live.error
+      ? (live.data ?? []).reduce((sum, statement) => sum + statement.positions.length, 0) +
+        ledgerOnly(positions, live.data ?? []).length
+      : undefined;
 
   return (
     <div className="space-y-8">
@@ -170,7 +177,12 @@ export function FuturesPage() {
             <div role="tablist" aria-label="Positions" className="flex gap-1">
               {(
                 [
-                  ["open", "Open positions"],
+                  [
+                    "open",
+                    openCount === undefined
+                      ? "Open positions"
+                      : `Open positions (${formatNumber(openCount)})`,
+                  ],
                   ["history", `Position history (${formatNumber(closed.length)})`],
                 ] as const
               ).map(([value, label]) => (
