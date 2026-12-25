@@ -19,6 +19,10 @@ concurrency:
   group: ci-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.sha || 'latest' }}
   cancel-in-progress: true
 
+# The most any workflow called below can be given; none needs more than a checkout.
+permissions:
+  contents: read
+
 jobs:
   api:
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository

@@ -5,6 +5,9 @@ name: Web checks
 on:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   web:
     name: Typecheck, tests, build
