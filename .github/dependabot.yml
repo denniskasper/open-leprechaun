@@ -2,7 +2,10 @@ version: 2
 updates:
   # One PR a month per ecosystem, and security fixes bundled the same way
   - package-ecosystem: npm
-    directory: /
+    # Both, or security fixes for apps/web arrive outside the group, one PR per package
+    directories:
+      - /
+      - /apps/web
     schedule:
       interval: monthly
     commit-message:
