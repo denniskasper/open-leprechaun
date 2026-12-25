@@ -17,9 +17,10 @@ export default defineConfig({
   // dev server or writes into the development data.
   webServer: [
     {
-      // The end-to-end database is created and migrated before the API starts.
+      // The end-to-end database is created and migrated before the API starts,
+      // which api.py serves with reference rates of its own instead of the ECB's.
       command:
-        "apps/api/.venv/bin/python apps/web/e2e/database.py && apps/api/.venv/bin/python -m open_leprechaun",
+        "apps/api/.venv/bin/python apps/web/e2e/database.py && apps/api/.venv/bin/python apps/web/e2e/api.py",
       cwd: repoRoot,
       url: `http://${apiHost}:${e2eApiPort}/api/health`,
       env: {
