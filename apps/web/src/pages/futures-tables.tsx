@@ -85,7 +85,17 @@ function SymbolCell({
           <span className="size-6 shrink-0" />
         )}
         <div>
-          <p className="font-mono text-xs whitespace-nowrap">{symbol}</p>
+          {/* One line where the frame has room. In a narrow frame the symbol
+              breaks after its separators, so the pinned column takes the width
+              of its longest part and leaves the rest to the figures. */}
+          <p className="font-mono text-xs whitespace-nowrap @max-md:w-[13ch] @max-md:whitespace-normal">
+            {symbol.split(/(?<=[-_])/).map((part, index) => (
+              <Fragment key={index}>
+                {index > 0 && <wbr />}
+                {part}
+              </Fragment>
+            ))}
+          </p>
           <p className="mt-1 max-w-64 text-xs text-pretty text-muted-foreground">{detail}</p>
           {caution && <p className="mt-1 max-w-64 text-xs text-pretty text-caution">{caution}</p>}
         </div>
